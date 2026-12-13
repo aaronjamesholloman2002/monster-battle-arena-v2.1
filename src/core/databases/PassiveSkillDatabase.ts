@@ -1,4 +1,4 @@
-import { PassiveSkill, PassiveBuffType, CalculationPhase, TriggerType } from "../entities/PassiveSkill";
+import { PassiveSkill, BuffType, CalculationPhase, TriggerType } from "../entities/PassiveSkill";
 // import { PassiveEffectDict } from "./PassiveEffectDict";
 
 export const PassiveSkillDatabase: Record<string, PassiveSkill> = {
@@ -10,7 +10,7 @@ export const PassiveSkillDatabase: Record<string, PassiveSkill> = {
       },
       modifiers: [
         { 
-          buffType: PassiveBuffType.ATTACK,
+          buffType: BuffType.ATTACK,
           isPercent: true,
           baseAmount: 50,
         }
@@ -25,7 +25,7 @@ export const PassiveSkillDatabase: Record<string, PassiveSkill> = {
       },
       modifiers: [
         { 
-          buffType: PassiveBuffType.HEALTH, 
+          buffType: BuffType.HEALTH, 
           phase: CalculationPhase.START_OF_BATTLE, 
           baseAmount: 20,
           isPercent: true,

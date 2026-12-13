@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getPlayer } from "../store/GameStore";
+import { Tooltip } from "../components/Tooltip";
 
 export default function MonsterDetails() {
 
@@ -13,6 +14,12 @@ export default function MonsterDetails() {
     const selectedMonster = [...(player?.team ?? []), ...(player?.monsterBox ?? [])].find(
         monster => monster.id === id
     );
+
+    const movesList = Array.isArray(selectedMonster.move)
+        ? selectedMonster.move
+        : selectedMonster.move
+            ? [selectedMonster.move]
+            : [];
 
     useEffect(() => {
 
@@ -72,9 +79,41 @@ export default function MonsterDetails() {
                     Speed: {selectedMonster.speed}
                 </p>
 
-                <p>
-                    Move(s): {selectedMonster.move.name}
-                </p>
+                <br />
+
+                <div className="flex flex-wrap items-center">
+                    Move(s): {" "}
+                    {movesList.map((moveItem, index) => (
+                        <span key={moveItem.id || moveItem.name}>
+                            <Tooltip
+                                placement="top"
+                                infoText={
+                                    <div className="text-left space-y-1 max-w-xs">
+                                        <div className="font-bold text-sm border-b border-gray-600 pb-1">
+                                            {moveItem.name}
+                                        </div>
+                                        {/* Add any other Move properties you have, e.g., power, accuracy, cost */}
+                                        {moveItem.power !== undefined && (
+                                            <div className="text-xs text-gray-300">
+                                                Power: {moveItem.power} | Accuracy: {moveItem.accuracy}%
+                                            </div>
+                                        )}
+                                        <p className="text-xs leading-snug">{moveItem.description}</p>
+                                    </div>
+                                }
+                            >
+                                <p
+                                    tabIndex={0}
+                                    style={{ cursor: 'pointer', display: 'inline-block' }}
+                                >
+                                    {moveItem.name}
+                                </p>
+                            </Tooltip>
+                            {index < movesList.length - 1 && ', '}
+                        </span>
+                    ))}
+                </div>
+
 
                 <h3 className="mt-4 font-bold">
                     Passives

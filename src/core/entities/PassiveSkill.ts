@@ -1,6 +1,6 @@
 import type { BattleMonster } from "../batttle/BattleMonster";
 
-export enum PassiveBuffType {
+export enum BuffType {
   HEALTH = "Hp",
   ATTACK = "Atk",
   DEFENSE = "Def",
@@ -61,7 +61,7 @@ export interface Condition {
 }
 
 export interface BuffModifier {
-  buffType: PassiveBuffType;
+  buffType: BuffType;
   modifierType?: ModifierType;
   phase?: CalculationPhase;
   condition?: Condition;

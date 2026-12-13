@@ -2,7 +2,7 @@ import type { BattleMonster } from "../batttle/BattleMonster";
 import {
   PassiveSkill,
   type BuffModifier,
-  PassiveBuffType,
+  BuffType,
 } from "../entities/PassiveSkill";
 
 export interface ActiveBuff {
@@ -21,31 +21,31 @@ export class PassiveSkillManager {
     const flatAmount = mod.baseAmount;
 
     switch (mod.buffType) {
-      case PassiveBuffType.ATTACK:
+      case BuffType.ATTACK:
         battleMonster.attack = isMultiplier
           ? Math.round(battleMonster.attack * multiplier)
           : battleMonster.attack + flatAmount;
         break;
 
-      case PassiveBuffType.DEFENSE:
+      case BuffType.DEFENSE:
         battleMonster.defense = isMultiplier
           ? Math.round(battleMonster.defense * multiplier)
           : battleMonster.defense + flatAmount;
         break;
 
-      case PassiveBuffType.SPEED:
+      case BuffType.SPEED:
         battleMonster.speed = isMultiplier
           ? Math.round(battleMonster.speed * multiplier)
           : battleMonster.speed + flatAmount;
         break;
 
-      case PassiveBuffType.ACCURACY:
+      case BuffType.ACCURACY:
         battleMonster.accuracy = isMultiplier
           ? Math.round(battleMonster.accuracy * multiplier)
           : battleMonster.accuracy + flatAmount;
         break;
 
-      case PassiveBuffType.EVASION:
+      case BuffType.EVASION:
         battleMonster.evasion = isMultiplier
           ? Math.round(battleMonster.evasion * multiplier)
           : battleMonster.evasion + flatAmount;
@@ -72,7 +72,7 @@ export class PassiveSkillManager {
 
   public addActivePassive(
     skill: PassiveSkill,
-    durationInTurns: number
+    durationInTurns: number,
   ): void {
     this.activePassives.push({
         skill,

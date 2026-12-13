@@ -160,10 +160,12 @@ export default function BattleEvent() {
         if (battleOver) {
             if (updatedPlayer.currentHp <= 0) {
                 console.log("PLAYER LOST");
+                alert("Player Lost The Battle!!");
             }
 
             if (updatedEnemy.currentHp <= 0) {
                 console.log("ENEMY DEFEATED");
+                alert("Enemy Defeated!!! Player has won the battle")
             }
             return;
         }
