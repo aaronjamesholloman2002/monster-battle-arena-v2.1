@@ -6,6 +6,6 @@ export function setPlayer(player: Player) {
     currentPlayer = player;
 }
 
-export function getPlayer() {
+export function getPlayer(): Player | null {
     return currentPlayer;
 }

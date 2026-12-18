@@ -10,8 +10,9 @@ export interface PathwayChoice{
 export interface PathwayNode {
     id: string;
 
-    leftPath: PathwayChoice;
-    rightPath: PathwayChoice;
+    leftPath?: PathwayChoice;
+    rightPath?: PathwayChoice;
+    middlePath?: PathwayChoice;
 }
 
 export interface PathwayEventDefinition {
@@ -74,6 +75,11 @@ export class PathSystem{
             rightPath: {
                 id: uuidv4(),
                 label: "Right Path"
+            },
+
+            middlePath: {
+                id: uuidv4(),
+                label: "Middle Path"
             }
         };
     }

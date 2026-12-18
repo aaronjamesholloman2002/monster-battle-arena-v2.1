@@ -16,4 +16,5 @@ export interface Player{
     monsterBox: Monster[];
     weapons: Weapon[];
     items: Item[];
+    inventory?: Item[] | Weapon[],
   }
